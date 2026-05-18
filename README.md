@@ -79,8 +79,7 @@ You can undo any action.
 
 1. Download the latest `kvick-*-windows-x64.zip` from the
    [Releases](https://github.com/YOUR-USER/kvick/releases) page.
-2. Unzip it. Move `kvick.exe` somewhere convenient (e.g. your Desktop
-   or `C:\Program Files\kvick\`).
+2. Unzip it. Move `kvick.exe` somewhere convenient (e.g. `C:\Program Files\kvick\`).
 3. On first launch, Windows SmartScreen may show:
 
    > Windows protected your PC
