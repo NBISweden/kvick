@@ -1,10 +1,11 @@
-# kvick
+# Kvick
 ![macOS](https://img.shields.io/badge/macOS-12%2B-blue)
 ![Rust](https://img.shields.io/badge/Rust-1.76%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
 **A quick, minimal, multiple sequence alignment editor**
 
-`kvick` reads, writes, and edits multiple sequence alignments. You can currently open, edit and save FASTA, PHYLIP, NEXUS, CLUSTAL, MSF, and MASE.
+`Kvick` reads, writes, and edits multiple sequence alignments. You can currently open, edit and save FASTA, PHYLIP, NEXUS, CLUSTAL, MSF, and MASE.
 
 The app is really small and lightweight, when I started building it the idea was to create a small and simple multiple alignment editor to quickly check and do minimal edits, plus the function to block select/copy+paste which I missed in the previous program I used to do this.
 
