@@ -73,6 +73,24 @@ You can undo any action.
    xattr -dr com.apple.quarantine /Applications/kvick.app
    ```
 
+---
+
+## Installing the released app (Windows)
+
+1. Download the latest `kvick-*-windows-x64.zip` from the
+   [Releases](https://github.com/YOUR-USER/kvick/releases) page.
+2. Unzip it. Move `kvick.exe` somewhere convenient (e.g. your Desktop
+   or `C:\Program Files\kvick\`).
+3. On first launch, Windows SmartScreen may show:
+
+   > Windows protected your PC
+
+   Click **More info** → **Run anyway**. Windows will remember the
+   approval, and subsequent launches will be silent.
+
+---
+
+
 ## Building from source
 
 ### Requirements
