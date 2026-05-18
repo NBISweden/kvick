@@ -1,5 +1,5 @@
 [package]
-name = "alnview"
+name = "kvick"
 version = "0.1.0"
 edition = "2021"
 description = "Sequence alignment viewer and editor"
