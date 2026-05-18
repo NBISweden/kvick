@@ -1,9 +1,7 @@
 # kvick
-```markdown
 ![macOS](https://img.shields.io/badge/macOS-12%2B-blue)
 ![Rust](https://img.shields.io/badge/Rust-1.76%2B-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
-```
 **A quick, minimal, multiple sequence alignment editor**
 
 `kvick` reads, writes, and edits multiple sequence alignments. You can currently open, edit and save FASTA, PHYLIP, NEXUS, CLUSTAL, MSF, and MASE.
