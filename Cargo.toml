@@ -1,0 +1,27 @@
+[package]
+name = "alnview"
+version = "0.1.0"
+edition = "2021"
+description = "Sequence alignment viewer and editor"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+rfd = "0.14"
+arboard = "3"
+anyhow = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[package.metadata.bundle]
+name = "kvick"
+identifier = "io.github.aersoares81.kvick"
+short_description = "Minimal Multiple Alignment Editor"
+long_description = """
+Kvick reads and writes FASTA, PHYLIP, NEXUS, CLUSTAL, MSF, and MASE
+sequence alignments and lets you edit them in place.
+"""
+category = "public.app-category.developer-tools"
+icon = ["assets/alnview.icns"]
