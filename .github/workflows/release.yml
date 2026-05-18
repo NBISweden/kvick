@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Install cargo-bundle
+        run: cargo install cargo-bundle --locked
+
+      - name: Build .app
+        run: cargo bundle --release
+
+      - name: Zip the .app
+        run: |
+          cd target/release/bundle/osx
+          ditto -c -k --keepParent kvick.app kvick-${{ github.ref_name }}-macos.zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: target/release/bundle/osx/kvick-*.zip
+          generate_release_notes: true
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Build .exe
+        run: cargo build --release
+
+      - name: Zip the .exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target\release\kvick.exe dist\
+          Compress-Archive -Path dist\kvick.exe `
+            -DestinationPath kvick-${{ github.ref_name }}-windows-x64.zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: kvick-*-windows-x64.zip
+          generate_release_notes: true
+          
