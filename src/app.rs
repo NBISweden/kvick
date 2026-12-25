@@ -5,6 +5,25 @@ use crate::io::{read_alignment, write_alignment, FileFormat};
 use crate::model::{Alignment, EditOp, Selection, Sequence};
 use crate::view::{blend, color_for, order};
 
+// COMMAND is ⌘ on macOS and Ctrl elsewhere.
+const fn cmd(key: egui::Key) -> egui::KeyboardShortcut {
+    egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, key)
+}
+const SC_OPEN: egui::KeyboardShortcut = cmd(egui::Key::O);
+const SC_SAVE: egui::KeyboardShortcut = cmd(egui::Key::S);
+const SC_UNDO: egui::KeyboardShortcut = cmd(egui::Key::Z);
+const SC_COPY: egui::KeyboardShortcut = cmd(egui::Key::C); // label only, arrives as Event::Copy
+const SC_FIND: egui::KeyboardShortcut = cmd(egui::Key::F);
+
+/// On-screen name of a shortcut: "⌘O" on macOS, "Ctrl+O" elsewhere.
+///
+/// Not `Context::format_shortcut`: with egui's default fonts it gives "Cmd+O" on macOS.
+fn keys(shortcut: egui::KeyboardShortcut) -> String {
+    let is_mac = cfg!(target_os = "macos");
+    let names = if is_mac { egui::ModifierNames::SYMBOLS } else { egui::ModifierNames::NAMES };
+    shortcut.format(&names, is_mac)
+}
+
 #[derive(Clone, Debug)]
 enum Drag {
     Select { anchor: (usize, usize) },
@@ -58,7 +77,10 @@ impl Default for AlignApp {
             selection: None,
             drag: None,
             undo: Vec::new(),
-            status: "Ready. ⌘O open · ⌘S save · ⌘F find · drag names to reorder.".into(),
+            status: format!(
+                "Ready. {} open · {} save · {} find · drag names to reorder.",
+                keys(SC_OPEN), keys(SC_SAVE), keys(SC_FIND),
+            ),
             consensus: Vec::new(),
             consensus_dirty: true,
             find_open: false,
@@ -803,13 +825,11 @@ impl eframe::App for AlignApp {
         let mut moves: Vec<(i32, i32)> = Vec::new();
         let mut typed: Vec<u8> = Vec::new();
 
-        let cmd = egui::Modifiers::COMMAND;
-        let sc = |m, k| egui::KeyboardShortcut::new(m, k);
         ctx.input_mut(|i| {
-            if i.consume_shortcut(&sc(cmd, egui::Key::O)) { do_open = true; }
-            if i.consume_shortcut(&sc(cmd, egui::Key::S)) { do_save = true; }
-            if i.consume_shortcut(&sc(cmd, egui::Key::Z)) { do_undo = true; }
-            if i.consume_shortcut(&sc(cmd, egui::Key::F)) { do_find_open = true; }
+            if i.consume_shortcut(&SC_OPEN) { do_open = true; }
+            if i.consume_shortcut(&SC_SAVE) { do_save = true; }
+            if i.consume_shortcut(&SC_UNDO) { do_undo = true; }
+            if i.consume_shortcut(&SC_FIND) { do_find_open = true; }
             if i.key_pressed(egui::Key::F2) { do_rename = true; }
         });
         // ── Drag & drop files into the window ──────────────────────
@@ -866,15 +886,15 @@ impl eframe::App for AlignApp {
         egui::TopBottomPanel::top("menu_bar").show(ctx, |ui| {
             egui::menu::bar(ui, |ui| {
                 ui.menu_button("File", |ui| {
-                    if ui.button("Open…   ⌘O").clicked() { do_open = true; ui.close_menu(); }
-                    if ui.button("Save As… ⌘S").clicked() { do_save = true; ui.close_menu(); }
+                    if ui.button(format!("Open…   {}", keys(SC_OPEN))).clicked() { do_open = true; ui.close_menu(); }
+                    if ui.button(format!("Save As… {}", keys(SC_SAVE))).clicked() { do_save = true; ui.close_menu(); }
                     ui.separator();
                     if ui.button("Quit").clicked() { std::process::exit(0); }
                 });
                 ui.menu_button("Edit", |ui| {
-                    if ui.button("Undo  ⌘Z").clicked()             { do_undo = true; ui.close_menu(); }
-                    if ui.button("Copy  ⌘C").clicked()             { do_copy = true; ui.close_menu(); }
-                    if ui.button("Find  ⌘F").clicked()             { do_find_open = true; ui.close_menu(); }
+                    if ui.button(format!("Undo  {}", keys(SC_UNDO))).clicked() { do_undo = true; ui.close_menu(); }
+                    if ui.button(format!("Copy  {}", keys(SC_COPY))).clicked() { do_copy = true; ui.close_menu(); }
+                    if ui.button(format!("Find  {}", keys(SC_FIND))).clicked() { do_find_open = true; ui.close_menu(); }
                     ui.separator();
                     if ui.button("Insert gap (Space)").clicked()   { do_insert_gap = true; ui.close_menu(); }
                     if ui.button("Delete columns (Del)").clicked() { do_delete = true; ui.close_menu(); }
